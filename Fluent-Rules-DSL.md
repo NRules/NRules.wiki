@@ -50,7 +50,7 @@ Also, the variable can be used inside actions to update or retract the correspon
 Do not use or otherwise manipulate the binding variable anywhere outside of the condition/action expressions.
 
 ```c#
-public class TestRule : Rule
+public class PreferredCustomerActiveAccountsRule : Rule
 {
     public override void Define()
     {
@@ -72,7 +72,7 @@ Existential rules test for presence of facts that match a particular set of cond
 An existential quantifier cannot be bound to a variable, since it does not match any single fact.
 
 ```c#
-public class TestRule : Rule
+public class PreferredCustomerActiveAccountsRule : Rule
 {
     public override void Define()
     {
@@ -93,7 +93,7 @@ Opposite to existential rules, negative rules test for absense of facts that mat
 A negative existential quantifier cannot be bound to a variable, since it does not match any single fact.
 
 ```c#
-public class TestRule : Rule
+public class PreferredCustomerNotDelinquentRule : Rule
 {
     public override void Define()
     {
@@ -114,7 +114,7 @@ Universal quantifier ensures that all facts that match a particular condition al
 A universal quantifier cannot be bound to a variable, since it does not match any single fact.
 
 ```c#
-public class TestRule : Rule
+public class PreferredCustomerAllAccountsActiveRule : Rule
 {
     public override void Define()
     {
@@ -135,7 +135,7 @@ By default all patterns in the left-hand side of the rule are connected using AN
 Patterns can also be connected using OR operator, as well as combined into nested groups.
 
 ```c#
-public class TestRule : Rule
+public class PreferredCustomerOrHasLargeOrderRule : Rule
 {
     public override void Define()
     {

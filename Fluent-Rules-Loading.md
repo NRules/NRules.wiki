@@ -27,7 +27,7 @@ var compiler = new RuleCompiler();
 ISessionFactory factory = compiler.Compile(ruleSets.Where(x => x.Name == "MyRuleSet"));
 ```
 
-#Rule Activation
+## Rule Activation
 
 As part of translating rules from fluent DSL form to the canonical model, rule classes must be instantiated.
 By default NRules instantiates rule classes using `System.Activator`.

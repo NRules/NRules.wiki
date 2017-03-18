@@ -46,6 +46,7 @@ public class PreferredCustomerDiscountRule : Rule
 Instead of using extension method syntax, standard LINQ query syntax can also be used, where corresponding operators exist.
 
 ```c#
+[Name("Orders by customer")]
 public class OrdersByCustomerRule : Rule
 {
 	public override void Define()
