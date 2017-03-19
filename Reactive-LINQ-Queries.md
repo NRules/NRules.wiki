@@ -22,24 +22,24 @@ The following operators are supported in reactive LINQ queries.
 [Name("Preferred customer discount")]
 public class PreferredCustomerDiscountRule : Rule
 {
-	public override void Define()
-	{
-		Customer customer = null;
-		IEnumerable<Order> orders = null;
+    public override void Define()
+    {
+        Customer customer = null;
+        IEnumerable<Order> orders = null;
 
-		When()
-			.Match<Customer>(() => customer, c => c.IsPreferred)
-			.Query(() => orders, x => x
-				.Match<Order>(
-					o => o.Customer == customer,
-					o => o.IsOpen,
-					o => !o.IsDiscounted)
-				.Collect()
-				.Where(c => c.Any()));
+        When()
+            .Match<Customer>(() => customer, c => c.IsPreferred)
+            .Query(() => orders, x => x
+                .Match<Order>(
+                    o => o.Customer == customer,
+                    o => o.IsOpen,
+                    o => !o.IsDiscounted)
+                .Collect()
+                .Where(c => c.Any()));
 
-		Then()
-			.Do(ctx => ApplyDiscount(orders, 10.0)));
-	}
+        Then()
+            .Do(ctx => ApplyDiscount(orders, 10.0)));
+    }
 }
 ```
 
@@ -49,20 +49,20 @@ Instead of using extension method syntax, standard LINQ query syntax can also be
 [Name("Orders by customer")]
 public class OrdersByCustomerRule : Rule
 {
-	public override void Define()
-	{
-		IGrouping<Customer, Order> group = null;
+    public override void Define()
+    {
+        IGrouping<Customer, Order> group = null;
 
-		When()
-			.Query(() => group, q => 
-				from o in q.Match<Order>()
-				where o.IsOpen
-				group o by o.Customer into g 
-				select g);
+        When()
+            .Query(() => group, q => 
+                from o in q.Match<Order>()
+                where o.IsOpen
+                group o by o.Customer into g 
+                select g);
 
-		Then()
-			.Do(ctx => Console.WriteLine("Customer {0} has {1} open order(s)", 
-				group.Key.Name, group.Count()));
-	}
+        Then()
+            .Do(ctx => Console.WriteLine("Customer {0} has {1} open order(s)", 
+                group.Key.Name, group.Count()));
+    }
 }
 ```

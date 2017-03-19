@@ -12,20 +12,20 @@ The benefit of this approach is that dependencies are resolved every time the ru
 ```c#
 public class DeniedClaimNotificationRule : Rule
 {
-	public override void Define()
-	{
-		INotificationService service = null;
-		Claim claim = null;
+    public override void Define()
+    {
+        INotificationService service = null;
+        Claim claim = null;
 
-		Dependency()
-			.Resolve(() => service);
+        Dependency()
+            .Resolve(() => service);
 
-		When()
-			.Match(() => claim, c => c.Status == ClaimStatus.Denied);
+        When()
+            .Match(() => claim, c => c.Status == ClaimStatus.Denied);
 
-		Then()
-			.Do(_ => service.ClaimDenied(claim));
-	}
+        Then()
+            .Do(_ => service.ClaimDenied(claim));
+    }
 }
 ```
 

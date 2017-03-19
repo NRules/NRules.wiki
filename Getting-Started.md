@@ -70,12 +70,12 @@ public class PreferredCustomerDiscountRule : Rule
 
         When()
             .Match<Customer>(() => customer, c => c.IsPreferred)
-			.Query(() => orders, x => x
-				.Match<Order>(
-					o => o.Customer == customer,
-					o => !o.IsDiscounted)
-				.Collect()
-				.Where(c => c.Any()));
+            .Query(() => orders, x => x
+                .Match<Order>(
+                    o => o.Customer == customer,
+                    o => !o.IsDiscounted)
+                .Collect()
+                .Where(c => c.Any()));
 
         Then()
             .Do(ctx => orders.ToList().ForEach(o => o.ApplyDiscount(10.0)))
