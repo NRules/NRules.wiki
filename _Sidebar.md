@@ -17,4 +17,4 @@
 
 ***
 
-[API Documentation](http://nrules.net/api/index.html)
+- [API Documentation](http://nrules.net/api/index.html)
