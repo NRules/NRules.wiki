@@ -11,8 +11,8 @@ The canonical rules model is akin to an abstract syntax tree (AST) in the world 
 In this form rules are represented as data that can be analysed, viewed, reported on and, most importantly, compiled to an executable form.
 
 Executable rules model is a run-time representation of rules that can efficiently interact with the rest of the application.
-NRules is a production rules engine and its executable form is a [rete network](http://wikipedia.org/wiki/Rete_algorithm), that can very efficiently match facts with rules.
-
+NRules is a production rules engine and its executable form is a [rete network](http://en.wikipedia.org/wiki/Rete_algorithm), that can very efficiently match facts with rules.
+Thanks
 ![NRules Architecture](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Architecture.jpg)
 
 `NRules.Fluent` namespace contains classes that enable declaratively authoring rules using internal DSL.
