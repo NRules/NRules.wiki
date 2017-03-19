@@ -14,3 +14,7 @@
 - [[Rule Dependencies]]
 - [[Creating Rules at Runtime|Rule Builder]]
 - [[Diagnostics]]
+
+***
+
+[API Documentation](http://nrules.net/api/index.html)
