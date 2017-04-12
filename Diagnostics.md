@@ -47,7 +47,7 @@ private static void OnRuleFiringEvent(object sender, AgendaEventArgs e)
 ## Debugger Visualizer
 Debugger visualiser is an add-on component for Visual Studio that adds visualization capabilities to it for certain .NET types.
 Debugger visualizer that comes with NRules adds such visualization capability for `NRules.Session` type.
-It also requires Ultimate edition of Visual Studio to work, because it uses built-in feature of Visual Studio to render graphs defined using [DGML](http://wikipedia.org/wiki/DGML) format.
+It also requires Ultimate edition of Visual Studio to work, because it uses built-in feature of Visual Studio to render graphs defined using [DGML](http://en.wikipedia.org/wiki/DGML) format.
 
 Currently, NRules debugger visualizer is not packaged, so you need to clone NRules git repository from github and build it yourself.
 After building, get the contents of <Repo Root>/binaries/NRules.Debugger.Visualizer folder and copy to <My Documents>\Visual Studio <Version>\Visualizers.
