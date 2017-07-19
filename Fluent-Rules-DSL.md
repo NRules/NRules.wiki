@@ -161,7 +161,7 @@ Rules can match and transform sets of facts using `Query` syntax, which enables 
 
 A `Calculate` operator associates a variable with an expression, so that the result of that expression can be used in subsequent rule conditions and actions.
 
-Also, 'Having' operator can add new conditions to previously matched facts, including calculated values, improving rules expressiveness and composability.
+Also, `Having` operator can add new conditions to previously matched facts, including calculated values, improving rules expressiveness and composability.
 
 ```c#
 public class LargeTotalRule : Rule
