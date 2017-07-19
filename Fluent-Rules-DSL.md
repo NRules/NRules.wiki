@@ -154,5 +154,36 @@ public class PreferredCustomerOrHasLargeOrderRule : Rule
 }
 ```
 
-## Rules on Aggregates
-See [[Reactive LINQ Queries]].
+## Rules with Complex Logic
+In complex rules it is usually required to aggregate or project facts, calculate derived values and correlate different matched facts. The rules engine provides several different DSL operators to express such logic.
+
+Rules can match and transform sets of facts using `Query` syntax, which enables rules authors to apply LINQ operators to matched facts; see [[Reactive LINQ Queries]] for more details.
+
+A `Calculate` operator associates a variable with an expression, so that the result of that expression can be used in subsequent rule conditions and actions.
+
+Also, 'Having' operator can add new conditions to previously matched facts, including calculated values, improving rules expressiveness and composability.
+
+```c#
+public class LargeTotalRule : Rule
+{
+    public override void Define()
+    {
+        Customer customer = null;
+        IEnumerable<Order> orders = null;
+        double total = 0;
+
+        When()
+            .Match<Customer>(() => customer, c => c.IsPreferred)
+            .Query(() => orders, x => x
+                .Match<Order>(
+                    o => o.Customer == customer,
+                    o => o.IsOpen)
+                .Collect())
+            .Calculate(() => total, () => orders.Sum(x => x.Amount))
+            .Having(() => total > 100);
+
+        Then()
+            .Do(ctx => customer.DoSomething(total));
+    }
+}
+```
