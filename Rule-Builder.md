@@ -8,7 +8,7 @@ But this is not the only way rules can be created. Rule builder is a component s
 > **NOTE** Unlike fluent API, canonical model and rule builder are not strongly typed, so you will need to ensure type safety and correctness yourself (or face runtime errors if you don't).
 
 When building rules at runtime, you will need a place to store them.
-Such a store is represented by the 'IRuleRepository' interface, so you will need to implement it to load rules from a user-defined source.
+Such a store is represented by the `IRuleRepository` interface, so you will need to implement it to load rules from a user-defined source.
 A rule repository is an in-memory database of rule definitions, organized into rule sets (`IRuleSet`), that encapsulates the process of turning rules in whatever form to the canonical model.
 ```c#
 public class CustomRuleRepository : IRuleRepository
