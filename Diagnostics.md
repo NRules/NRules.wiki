@@ -24,6 +24,9 @@ Event provider exposes the following execution events, grouped by the category:
   - RuleFiredEvent
 - Error Handling Events
   - ConditionFailedEvent
+  - BindingFailedEvent
+  - AggregateFailedEvent
+  - AgendaFilterFailedEvent
   - ActionFailedEvent
 
 ```c#
