@@ -16,5 +16,7 @@ Get up to speed quickly with this walkthrough guide of how to install and use NR
 - [[Reactive LINQ Queries]]
 - [[DSL Extensions]]
 - [[Rule Dependencies]]
+- [[Forward Chaining]]
+- [[Agenda Filters]]
 - [[Creating Rules at Runtime|Rule Builder]]
 - [[Diagnostics]]

@@ -89,7 +89,7 @@ public class PreferredCustomerActiveAccountsRule : Rule
 ```
 
 ## Negative Rules
-Opposite to existential rules, negative rules test for absense of facts that match a particular set of conditions. A negative existential quantifier is defined using `Not` method.
+Opposite to existential rules, negative rules test for absence of facts that match a particular set of conditions. A negative existential quantifier is defined using `Not` method.
 A negative existential quantifier cannot be bound to a variable, since it does not match any single fact.
 
 ```c#

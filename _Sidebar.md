@@ -12,6 +12,8 @@
 - [[Reactive LINQ Queries]]
 - [[DSL Extensions]]
 - [[Rule Dependencies]]
+- [[Forward Chaining]]
+- [[Agenda Filters]]
 - [[Creating Rules at Runtime|Rule Builder]]
 - [[Diagnostics]]
 
