@@ -3,7 +3,7 @@ When a rule is activated, the activation (rule, plus the matching set of facts) 
 
 Agenda filters allow applying a set of conditions to activations, before those are placed on the agenda. If an activation passes all the filters, it is placed on the agenda, otherwise it's not. Agenda filters could be a good place to dynamically enable/disable the rules, filter fact updates to activate on a subset of changed values, etc.
 There are two kinds of agenda filters - global and rule-specific. A global agenda filter is applied to all activations, while a rule-specific filter is only applied to activations of a particular rule.
-Agenda filter only apply to activations that are about to be placed on the agenda, so filters will never remove activations that are already on the agenda.
+Agenda filters only apply to activations that are about to be placed on the agenda, so filters will never remove activations that are already on the agenda.
 
 An agenda filter is a class that implements `IAgendaFilter` interface; its `Accept` method determines if the activation is to be added to the agenda or not.
 Agenda filters are added to the `ISession.Agenda` using `AddFilter` methods. Depending on the specific overload of the method used, the filter is added either as a global or rule-specific filter.
