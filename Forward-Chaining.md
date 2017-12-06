@@ -8,8 +8,8 @@ When a rule creates new facts, there are two ways in which it can do it - insert
 
 When a rule inserts a new standalone fact, the fact continues to exist in the engine until it is explicitly retracted, even if the conditions for the rule that produced it become false. These facts are inserted into the rules engine using the `Insert`, `InsertAll` or `TryInsert` methods.
 
-The rule can also create a linked fact, which only remains in the engine's memory as long as the rule that produced it still holds true. If the rule that created a linked fact no longer matches the corresponding facts, the linked facts are automatically retracted. Linked facts are inserted into the rules engine using the `InsertLinked` method.
-While managing simple forward-chained facts can be done by directly calling methods on the `IContext`, managing linked facts is far easier using fluent DSL approach.
+The rule can also create a linked fact, which only remains in the engine's memory for as long as the rule that produced it still holds true. If the rule that created a linked fact is no longer active, the linked facts are automatically retracted. Linked facts are inserted into the rules engine using the `InsertLinked` method.
+While managing standalone forward-chained facts can be done by directly calling methods on the `IContext`, managing linked facts is far easier using fluent DSL approach.
 
 ## Fluent Forward Chaining
 NRules Fluent DSL simplifies creation of linked facts to enable forward chaining. It also automatically keeps linked facts in sync with the rules that produced them.
