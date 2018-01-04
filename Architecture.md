@@ -1,6 +1,6 @@
 NRules engine consists of several components, and is designed in a way that more components and tools will be layered on top of it, augmenting its functionality and expanding its area of applicability.
 
-![NRules Components](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Components.jpg)
+![NRules Components](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Components.png)
 
 The central part of any rules engine is rules, and they can exist in many different forms.
 First, rules exist in a form in which they are written, which in case of NRules is internal DSL that uses fluent API.
@@ -13,7 +13,7 @@ In this form rules are represented as data that can be analysed, viewed, reporte
 Executable rules model is a run-time representation of rules that can efficiently interact with the rest of the application.
 NRules is a production rules engine and its executable form is a [rete network](http://en.wikipedia.org/wiki/Rete_algorithm), that can very efficiently match facts with rules.
 
-![NRules Architecture](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Architecture.jpg)
+![NRules Architecture](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Architecture.png)
 
 `NRules.Fluent` namespace contains classes that enable declaratively authoring rules using internal DSL.
 A `RuleRepository` is then used to scan assemblies to discover rules and interact with `RuleBuilder` to translate them into their canonical form.
