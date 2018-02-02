@@ -15,8 +15,8 @@ Rule class can also optionally be decorated with the following custom attributes
 Name | No | No | Specifies rule name
 Description | No | No | Specifies rule description
 Tag | Yes | Yes | Associates arbitrary tag with the rule (can later be used to group or filter rules)
-Priority | No | Yes | Sets rule priority. If multiple rules get activated at the same time, rules with higher priority get executed first.
-Repeatability | No | No | Sets rule's repeatability, that is, how it behaves when it is activated with the same set of facts multiple times, which is important for recursion control.
+Priority | No | Yes | Sets rule priority. If multiple rules get activated at the same time, rules with higher priority get executed first. Priority can be positive or negative, default is zero.
+Repeatability | No | No | Sets rule's repeatability, that is, how it behaves when it is activated with the same set of facts multiple times, which is important for recursion control. Repeatability can be set to repeatable - the rule is activated if any of the matched facts are updated, or non-repeatable - the rule is only activated once for a given set of matched facts (unless the match is retracted, before being re-asserted again).
 
 ```c#
 [Name("MyRule"), Description("Test rule that demonstrates metadata usage")]
