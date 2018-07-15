@@ -48,12 +48,11 @@ private static void OnRuleFiringEvent(object sender, AgendaEventArgs e)
 ```
   
 ## Debugger Visualizer
-Debugger visualiser is an add-on component for Visual Studio that adds visualization capabilities to it for certain .NET types.
-Debugger visualizer that comes with NRules adds such visualization capability for `NRules.Session` type.
-It also requires Ultimate edition of Visual Studio to work, because it uses built-in feature of Visual Studio to render graphs defined using [DGML](http://en.wikipedia.org/wiki/DGML) format.
+Debugger visualiser is an add-on component for Visual Studio that adds visualization capabilities for certain .NET types.
+Debugger visualizer that comes with NRules adds such visualization capability for `NRules.Session` type. It also requires a [DGML](http://en.wikipedia.org/wiki/DGML) visualization feature, which must be enabled when installing Visual Studio.
 
-Currently, NRules debugger visualizer is not packaged, so you need to clone NRules git repository from github and build it yourself.
-After building, get the contents of <Repo Root>/binaries/NRules.Debugger.Visualizer folder and copy to <My Documents>\Visual Studio <Version>\Visualizers.
+NRules debugger visualizer is not packaged, so you need to clone NRules git repository from github and build it yourself. Make sure to clone exactly the same version of the repo as the version of NRules library you are using in your project.
+After building, get the contents of `<Repo Root>\binaries\NRules.Debugger.Visualizer\net45` folder and copy to `<Documents>\Visual Studio <Version>\Visualizers`. See #162 if you are having issues with the visualizer under Visual Studio 2017.
 
 If installed correctly, any time you debug a program that uses NRules, a magnifying glass icon will appear next to the instances of ```ISession``` in the watch window.
 Click on the magnifying glass to open a graphical view of that instance of the rules engine working session.
