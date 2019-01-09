@@ -95,7 +95,7 @@ public class PreferredCustomerDiscountRule : Rule
 
 The second rule will find all customers that have orders with discounts and will notify them of the discount. It's interesting that this rule relies on the first rule to have fired. In other words, the first rule fires and updates the rules engine's memory, triggering the second rule. This is forward chaining in action.
 ```c#
-public class DicsountNotificationRule : Rule
+public class DiscountNotificationRule : Rule
 {
     public override void Define()
     {
