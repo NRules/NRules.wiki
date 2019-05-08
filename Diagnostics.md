@@ -23,11 +23,13 @@ Event provider exposes the following execution events, grouped by the category:
   - RuleFiringEvent
   - RuleFiredEvent
 - Error Handling Events
-  - ConditionFailedEvent
-  - BindingFailedEvent
-  - AggregateFailedEvent
-  - AgendaFilterFailedEvent
-  - ActionFailedEvent
+  - LhsExpressionFailedEvent
+  - AgendaExpressionFailedEvent
+  - RhsExpressionFailedEvent
+- Expression Trace Events
+  - LhsExpressionEvaluatedEvent
+  - AgendaExpressionEvaluatedEvent
+  - RhsExpressionEvaluatedEvent
 
 ```c#
 ISession session = factory.CreateSession();
