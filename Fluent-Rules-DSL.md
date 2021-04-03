@@ -4,13 +4,13 @@ A rule is a .NET class, inheriting from `NRules.Fluent.Dsl.Rule`.
 Rule class then overrides `Define` method where the actual conditions (left-hand side, or LHS) and actions (right-hand side, or RHS) parts are specified.
 Within the `Define` method, LHS is specified by fluently chaining conditions to the `When()` method; and RHS by fluently chaining actions to `Then()` method.
 
-> **NOTE** Make sure rule classes are public, otherwise the engine won't find them.
+> :warning: Make sure rule classes are public, otherwise the engine won't find them.
 
 See [[Fluent Rules Loading]] on how to load rules defined with the fluent rules DSL.
 
 Rule class can also optionally be decorated with the following custom attributes to associate additional metadata with the rule.
 
-**Attribute** | **Allow Multiple?** | *Inherited?* | **Description**
+Attribute | Allow Multiple? | Inherited? | Description
 --- | --- | --- | ---
 Name | No | No | Specifies rule name
 Description | No | No | Specifies rule description
