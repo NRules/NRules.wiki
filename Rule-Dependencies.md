@@ -32,7 +32,7 @@ public class DeniedClaimNotificationRule : Rule
 When declaring a dependency using rules DSL, the dependency is bound to a variable in the same exact way the patterns are bound to fact variables.
 The service variable can then be used in rule actions. The rules engine will inject the dependency when the rule fires.
 
-> **NOTE** Rule dependencies cannot be used in rule conditions.
+> :warning: Rule dependencies cannot be used in rule conditions.
 
 In order to be able to use rule dependencies, one must implement `IDependencyResolver` interface and set resolver instance either at the `ISession` or at the `ISessionFactory` level.
 
