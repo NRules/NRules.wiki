@@ -14,8 +14,10 @@
 - [[Rule Dependencies]]
 - [[Forward Chaining]]
 - [[Agenda Filters]]
-- [[Creating Rules at Runtime|Rule Builder]]
 - [[Diagnostics]]
+- Advanced
+  - [[Creating Rules at Runtime|Rule Builder]]
+  - [[Custom Expression Compiler]]
 
 ***
 

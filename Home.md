@@ -18,5 +18,7 @@ Get up to speed quickly with this walkthrough guide of how to install and use NR
 - [[Rule Dependencies]]
 - [[Forward Chaining]]
 - [[Agenda Filters]]
-- [[Creating Rules at Runtime|Rule Builder]]
 - [[Diagnostics]]
+- Advanced
+  - [[Creating Rules at Runtime|Rule Builder]]
+  - [[Custom Expression Compiler]]
