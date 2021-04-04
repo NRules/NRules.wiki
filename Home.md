@@ -19,6 +19,8 @@ Get up to speed quickly with this walkthrough guide of how to install and use NR
 - [[Forward Chaining]]
 - [[Agenda Filters]]
 - [[Diagnostics]]
-- Advanced
-  - [[Creating Rules at Runtime|Rule Builder]]
-  - [[Custom Expression Compiler]]
+
+### Advanced Topics
+- [[Creating Rules at Runtime|Rule Builder]]
+- [[Action Interceptor]]
+- [[Custom Expression Compiler|Expression Compiler]]
