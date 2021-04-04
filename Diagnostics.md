@@ -3,6 +3,9 @@ NRules has several facilities to monitor execution and troubleshoot issues with 
 There is an event model where one can hook into the engine at various points of the execution cycle. 
 NRules does not directly integrate with any of the .NET logging frameworks, so use these events to hook up the logging framework that your application is using.
 
+Metrics provider exposes granular performance information at the level of the underlying Rete graph, and helps with the rules performance profiling.
+The performance metrics can also be attributed to the individual part of the rules, by tying those metrics to the structural elements of the Rete network graph.
+
 There is also Visual Studio debugger visualizer that can render a working session with the rules engine as a graph representation of the Rete network, which can greatly assist in understanding of what goes on in the rules engine behind the scenes in a concrete scenario.
 
 ## Execution Event Model
