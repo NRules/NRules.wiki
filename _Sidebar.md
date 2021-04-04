@@ -19,7 +19,7 @@
 ***
 
 - [[Creating Rules at Runtime|Rule Builder]]
-- [[Action Interceptor]]
+- [[AOP with Action Interceptor|Action Interceptor]]
 - [[Custom Expression Compiler|Expression Compiler]]
 
 ***
