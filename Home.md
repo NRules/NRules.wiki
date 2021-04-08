@@ -18,6 +18,7 @@ Get up to speed quickly with this walkthrough guide of how to install and use NR
 - [[Rule Dependencies]]
 - [[Forward Chaining]]
 - [[Agenda Filters]]
+- [[Unit Testing Rules]]
 - [[Diagnostics]]
 
 ### Advanced Topics

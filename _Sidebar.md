@@ -14,6 +14,7 @@
 - [[Rule Dependencies]]
 - [[Forward Chaining]]
 - [[Agenda Filters]]
+- [[Unit Testing Rules]]
 - [[Diagnostics]]
 
 ***
