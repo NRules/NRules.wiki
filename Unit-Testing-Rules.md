@@ -2,6 +2,11 @@ NRules is a production rules engine, which means rules are defined in a form of 
 
 Below is an example of a test fixture that uses [xUnit](https://xunit.net/) that bootstraps the rules session for any single rule, and exposes methods for asserting the rule's firing.
 ```c#
+using NRules;
+using NRules.Fluent;
+using NRules.Fluent.Dsl;
+using Xunit;
+
 public abstract class RuleTestFixture
 {
     protected readonly ISession Session;
