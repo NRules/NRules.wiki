@@ -49,7 +49,7 @@ private static void OnRuleFiringEvent(object sender, AgendaEventArgs e)
 ## Performance Metrics
 In NRules, rules are compiled into a Rete network for efficient fact matching. As the rules session is going through the execution cycles, it collects performance statistics for each node in the Rete graph, which could be handy in rules performance profiling.
 These metrics are used to feed the performance view in the debugger visualizer, but can also be queried programmatically via the `IMetricsProvider` accessible via the `Metrics` property on the `ISession` interface.
-Metrics accessible via the metrics provider correspond to the nodes in the Rete graph that represents the compiled rules. This Rete graph can be retrieved from the `ISession` or `ISessionFactory` using the `GetSchema()` method. Each node in the Rete graph contains the information about the node, such as its type, contained expressions, etc. Each node also has an Id, which corresponds to the node Ids used by the metrics provider.
+Metrics accessible via the metrics provider correspond to the nodes in the Rete graph that represents the compiled rules. This Rete graph can be retrieved from the `ISession` or `ISessionFactory` using the `GetSchema()` method. Each node in the Rete graph contains the information such as the node type, contained expressions, etc., as well as an Id that corresponds to the node Id used by the metrics provider.
 
 ```c#
 ReteGraph reteGraph = session.GetSchema();
