@@ -1,7 +1,7 @@
-The standard way to define rules in NRules is with internal DSL in C# using fluent API.
+The standard way to define rules in NRules is with the internal DSL using fluent C# API.
 
-A rule is a .NET class, inheriting from `NRules.Fluent.Dsl.Rule`.
-Rule class then overrides `Define` method where the actual conditions (left-hand side, or LHS) and actions (right-hand side, or RHS) parts are specified.
+A rule is a .NET class that inherits from `NRules.Fluent.Dsl.Rule`.
+Rule class overrides `Define` method where the actual conditions (left-hand side, or LHS) and actions (right-hand side, or RHS) parts are specified.
 Within the `Define` method, LHS is specified by fluently chaining conditions to the `When()` method; and RHS by fluently chaining actions to `Then()` method.
 
 > :warning: Make sure rule classes are public, otherwise the engine won't find them.
@@ -12,9 +12,9 @@ Rule class can also optionally be decorated with the following custom attributes
 
 Attribute | Allow Multiple? | Inherited? | Description
 --- | --- | --- | ---
-Name | No | No | Specifies rule name
-Description | No | No | Specifies rule description
-Tag | Yes | Yes | Associates arbitrary tag with the rule (can later be used to group or filter rules)
+Name | No | No | Specifies rule name. Default is the fully qualified rule class make.
+Description | No | No | Specifies rule description. Default is an empty string.
+Tag | Yes | Yes | Associates arbitrary tag with the rule (can later be used to group or filter rules).
 Priority | No | Yes | Sets rule priority. If multiple rules get activated at the same time, rules with higher priority (larger number) get executed first. Priority can be positive or negative. Default is zero.
 Repeatability | No | No | Sets rule's repeatability, that is, how it behaves when it is activated with the same set of facts multiple times, which is important for recursion control. Repeatability can be set to repeatable - the rule is activated if any of the matched facts are updated, or non-repeatable - the rule is only activated once for a given set of matched facts (unless the match is retracted, before being re-asserted again). Default is `Repeatable`.
 
@@ -35,7 +35,7 @@ public class RuleWithMetadata : Rule
 }
 ```
 
-While fluent rules DSL is used with C#, the rules have to be defined using declarative approach. There should be no imperative C# code used anywhere in the rule definition, except within condition expressions, action expressions and methods called from those expressions.
+While fluent rules DSL uses C#, the rules have to be defined using declarative approach. There should be no imperative C# code used anywhere in the rule definition, except within condition expressions, action expressions and methods called from those expressions.
 
 If a rule pattern is bound to a variable (see below), that variable should only be used in subsequent condition and action expressions directly. The purpose of the binding variable is to serve as a token (that has a name and a type) that instructs the engine to link corresponding conditions and actions. Don't write any code that manipulates the binding variables outside of the condition/action expressions.
 
@@ -44,6 +44,8 @@ Rule's left hand side is a set of patterns that match facts of a given type. A p
 A pattern can have zero, one or many conditions that must all be true in order for the pattern to match a given fact.
 
 Pattern matching is also polymorphic, which means it matches all facts of a given type and any derived type. Given a class hierarchy of Fruit, Apple and Pear, ```Match<Fruit>``` will match both Apples and Pears. Consequently, ```Match<object>``` will match all facts in the engine's working memory. 
+
+If a given pattern matches multiple facts in the engine’s working memory, each match will result in a separate firing on the rule.
 
 Optionally, a pattern can be bound to a variable, in which case that variable can be used in subsequent patterns to specify inter-fact conditions. 
 Also, the variable can be used inside actions to update or retract the corresponding fact, or use it in the expression.
@@ -131,7 +133,7 @@ public class PreferredCustomerAllAccountsActiveRule : Rule
 ```
 
 ## Grouping Patterns
-By default all patterns in the left-hand side of the rule are connected using AND operator. This means that all patterns must match for the rule to activate.
+By default all patterns on the left-hand side of the rule are connected using AND operator. This means that all patterns must match for the rule to activate.
 Patterns can also be connected using OR operator, as well as combined into nested groups.
 
 ```c#
@@ -159,9 +161,9 @@ In complex rules it is usually required to aggregate or project facts, calculate
 
 Rules can match and transform sets of facts using `Query` syntax, which enables rules authors to apply LINQ operators to matched facts; see [[Reactive LINQ Queries]] for more details.
 
-A `Let` operator binds an expression to a variable, so that the result of that expression can be used in subsequent rule conditions and actions.
+A `Let` operator binds an expression to a variable, so that the results of intermediate calculations can be used in subsequent rule conditions and actions.
 
-Also, `Having` operator can add new conditions to previously matched facts, including calculated values, improving rules expressiveness and composability.
+Also, `Having` operator can add new conditions to previously defined patterns, including `Let` expressions, improving rules expressiveness and composability.
 
 ```c#
 public class LargeTotalRule : Rule
