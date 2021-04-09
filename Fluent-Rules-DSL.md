@@ -45,7 +45,7 @@ A pattern can have zero, one or many conditions that must all be true in order f
 
 Pattern matching is also polymorphic, which means it matches all facts of a given type and any derived type. Given a class hierarchy of Fruit, Apple and Pear, ```Match<Fruit>``` will match both Apples and Pears. Consequently, ```Match<object>``` will match all facts in the engine's working memory. 
 
-If a given pattern matches multiple facts in the engine’s working memory, each match will result in a separate firing on the rule.
+If a given pattern matches multiple facts in the engine’s working memory, each match will result in a separate firing of the rule.
 
 Optionally, a pattern can be bound to a variable, in which case that variable can be used in subsequent patterns to specify inter-fact conditions. 
 Also, the variable can be used inside actions to update or retract the corresponding fact, or use it in the expression.
