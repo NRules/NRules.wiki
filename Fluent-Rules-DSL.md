@@ -12,7 +12,7 @@ Rule class can also optionally be decorated with the following custom attributes
 
 Attribute | Allow Multiple? | Inherited? | Description
 --- | --- | --- | ---
-Name | No | No | Specifies rule name. Default is the fully qualified rule class make.
+Name | No | No | Specifies rule name. Default is the fully qualified rule class name.
 Description | No | No | Specifies rule description. Default is an empty string.
 Tag | Yes | Yes | Associates arbitrary tag with the rule (can later be used to group or filter rules).
 Priority | No | Yes | Sets rule priority. If multiple rules get activated at the same time, rules with higher priority (larger number) get executed first. Priority can be positive or negative. Default is zero.
