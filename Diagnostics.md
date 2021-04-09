@@ -4,13 +4,13 @@ There is an event model where one can hook into the engine at various points of 
 NRules does not directly integrate with any of the .NET logging frameworks, so use these events to hook up the logging framework that your application is using.
 
 Metrics provider exposes granular performance information at the level of the underlying Rete graph, and helps with the rules performance profiling.
-The performance metrics can also be attributed to the individual part of the rules, by tying those metrics to the structural elements of the Rete network graph.
+The performance metrics can also be attributed to the individual parts of the rules, by tying those metrics to the structural elements of the Rete network graph.
 
-There is also Visual Studio debugger visualizer that can render a working session with the rules engine as a graph representation of the Rete network, which can greatly assist in understanding of what goes on in the rules engine behind the scenes in a concrete scenario.
+There is also a Visual Studio debugger visualizer that can render a rules session as a graph representation of the underlying Rete network, which can greatly assist in understanding of what goes on in the rules engine behind the scenes in a concrete scenario.
 
 ## Execution Event Model
-Rules engine lifecycle events for a given rules session are exposed via an `IEventProvider` accessible via the `Events` property on the `ISession` interface.
-Also, events for all sessions are exposed via the `IEventProvider` accessible via the `ISessionFactory` interface (sender object for each event references the actual session object that raised the event).
+Rules engine lifecycle events for a given rules session are exposed via an `IEventProvider` accessible v through the `Events` property on the `ISession` interface.
+Also, events for all sessions are exposed via the `IEventProvider` accessible through the `ISessionFactory` interface (sender object for each event references the actual session object that raised the event).
 
 Event provider exposes the following execution events:
 
@@ -47,7 +47,7 @@ private static void OnRuleFiringEvent(object sender, AgendaEventArgs e)
 ```
 
 ## Performance Metrics
-In NRules, rules are compiled into a Rete network for efficient fact matching. As the rules session is going through the execution cycles, it collects performance statistics for each node in the Rete graph, which could be handy in rules performance profiling.
+In NRules, rules are compiled into a Rete network for efficient fact matching. As the rules session is going through the execution cycles, it collects performance statistics for each node in the Rete graph. This information could be handy in rules performance profiling.
 These metrics are used to feed the performance view in the debugger visualizer, but can also be queried programmatically via the `IMetricsProvider` accessible via the `Metrics` property on the `ISession` interface.
 Metrics accessible via the metrics provider correspond to the nodes in the Rete graph that represents the compiled rules. This Rete graph can be retrieved from the `ISession` or `ISessionFactory` using the `GetSchema()` method. Each node in the Rete graph contains the information such as the node type, contained expressions, etc., as well as an Id that corresponds to the node Id used by the metrics provider.
 
