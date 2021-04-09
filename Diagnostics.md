@@ -3,8 +3,8 @@ NRules has several facilities to monitor execution and troubleshoot issues with 
 There is an event model where one can hook into the engine at various points of the execution cycle. 
 NRules does not directly integrate with any of the .NET logging frameworks, so use these events to hook up the logging framework that your application is using.
 
-Metrics provider exposes granular performance information at the level of the underlying Rete graph, and helps with the rules performance profiling.
-The performance metrics can also be attributed to the individual parts of the rules, by tying those metrics to the structural elements of the Rete network graph.
+Metrics provider exposes granular performance information at the level of the underlying Rete graph, which can help with the rules performance profiling.
+The performance metrics can also be attributed to the individual parts of the rules, by tying those metrics to the structural elements of the Rete network graph and the rule’s AST.
 
 There is also a Visual Studio debugger visualizer that can render a rules session as a graph representation of the underlying Rete network, which can greatly assist in understanding of what goes on in the rules engine behind the scenes in a concrete scenario.
 
@@ -48,8 +48,8 @@ private static void OnRuleFiringEvent(object sender, AgendaEventArgs e)
 
 ## Performance Metrics
 In NRules, rules are compiled into a Rete network for efficient fact matching. As the rules session is going through the execution cycles, it collects performance statistics for each node in the Rete graph. This information could be handy in rules performance profiling.
-These metrics are used to feed the performance view in the debugger visualizer, but can also be queried programmatically via the `IMetricsProvider` accessible via the `Metrics` property on the `ISession` interface.
-Metrics accessible via the metrics provider correspond to the nodes in the Rete graph that represents the compiled rules. This Rete graph can be retrieved from the `ISession` or `ISessionFactory` using the `GetSchema()` method. Each node in the Rete graph contains the information such as the node type, contained expressions, etc., as well as an Id that corresponds to the node Id used by the metrics provider.
+These metrics are used to feed the performance view in the debugger visualizer, but can also be queried programmatically via the `IMetricsProvider` accessible through the `Metrics` property on the `ISession` interface.
+Metrics accessible via the metrics provider correspond to the nodes in the Rete graph, which represents the compiled rules. This Rete graph can be retrieved from the `ISession` or `ISessionFactory` using the `GetSchema()` method. Each node in the Rete graph contains the information such as the node type, contained expressions, etc., as well as an Id that corresponds to the node Id used by the metrics provider.
 
 ```c#
 ReteGraph reteGraph = session.GetSchema();
@@ -85,14 +85,14 @@ Then build the visualizer:
 After building, get the contents of `<Repo Root>\binaries\NRules.Debugger.Visualizer` folder and copy to `<Documents>\Visual Studio <Version>\Visualizers`.
 
 If installed correctly, any time you debug a program that uses NRules, a magnifying glass icon will appear next to the instances of `ISession` and `ISessionFactory` in the watch window.
-Click on the magnifying glass to open a graphical view of that instance of the rules engine working session.
+Click on the magnifying glass to open a graphical view of that instance of the rules session.
 
 Both `ISession` and `ISessionFactory` can produce a visualization for the Rete graph that corresponds to the compiled rules.
 
 ![Rete Graph](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Diagnostics-Visualizer.png)
 
-In addition to that, `ISession` has an option of generating a visualization for the Rete graph with the performance metrics and styling that helps pinpoint performance bottlenecks.
-To use it, select a drop-down list next to the magnifying glass, when hovering over the `ISession` instance, and select 'NRules Session Performance Visualizer'.
+In addition to that, `ISession` has an option of generating a visualization for the Rete graph with the embedded performance metrics and styling that helps pinpoint performance bottlenecks.
+To use it, select a drop-down list next to the magnifying glass, when hovering over the `ISession` instance, and click 'NRules Session Performance Visualizer'.
 The rete graph in this mode has peformance metrics attached to the graph nodes, and the graph style reflects them. The thickness of edges reflects the volume of facts flowing through them; the color of nodes reflects the amount of time spent in that node; and the size of memory nodes reflects the number of objects stored in them.
 
 ![Rete Graph](https://raw.githubusercontent.com/wiki/NRules/NRules/images/NRules-Diagnostics-Visualizer-Performance.png)
