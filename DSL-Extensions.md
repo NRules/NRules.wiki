@@ -35,7 +35,7 @@ public static class ContextExtensions
 This rule matches a claim for a self-insured patient, and makes sure that the name of the patient and insured matches.
 And if the names don't match, it creates a warning-level claim alert.
 
-The rule would look much more readable if somehow we could write it like this:
+The rule would look much more readable if we could write it like this:
 
 ```c#
 [Name("Self insured name validation")]
