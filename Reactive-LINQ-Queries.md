@@ -1,7 +1,6 @@
-Rules are normally written to match individual facts in the rules engine's working memory, which is sufficient for most reasoning scenarios. 
-However, sometimes it is desirable to match the sets of facts. This is where reactive LINQ queries in NRules come into play.
+Rules are normally written to match individual facts in the rules engine's working memory. But sometimes it is desirable to match the sets of facts. This is where reactive LINQ queries in NRules come into play.
 
-A query starts by matching all facts that satisfy a particular set of conditions, but instead of firing the rule for each match, reactive query allows further aggregation of matching facts using LINQ-style query operators.
+A query starts by matching all facts that satisfy a particular set of conditions, but instead of firing the rule for each fact match, reactive query allows further aggregation of matching facts using LINQ-style query operators.
 For example, one can group matching facts by a set of properties, and can fire the rule for each matching group.
 
 The queries are called reactive, because even though it looks like they are querying the rules engine's memory, they are evaluated incrementally, as facts are inserted, updated or retracted from the rules engine.
@@ -39,30 +38,6 @@ public class PreferredCustomerDiscountRule : Rule
 
         Then()
             .Do(ctx => ApplyDiscount(orders, 10.0)));
-    }
-}
-```
-
-Instead of using extension method syntax, standard LINQ query syntax can also be used, where corresponding operators exist.
-
-```c#
-[Name("Orders by customer")]
-public class OrdersByCustomerRule : Rule
-{
-    public override void Define()
-    {
-        IGrouping<Customer, Order> group = null;
-
-        When()
-            .Query(() => group, q => 
-                from o in q.Match<Order>()
-                where o.IsOpen
-                group o by o.Customer into g 
-                select g);
-
-        Then()
-            .Do(ctx => Console.WriteLine("Customer {0} has {1} open order(s)", 
-                group.Key.Name, group.Count()));
     }
 }
 ```
