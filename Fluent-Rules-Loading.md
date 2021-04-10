@@ -1,5 +1,5 @@
 NRules fluent API not only provides a mechanism to define rules using internal DSL, 
-but also discover, instantiate and load these rules into a rule repository, so that they can be compiled into an executable form.
+but also to discover, instantiate and load these rules into a rule repository, so that they can be compiled into an executable form.
 
 See [[Fluent Rules DSL]] for an overview of the fluent rules DSL.
 
@@ -33,7 +33,7 @@ As part of translating rules from fluent DSL form to the canonical model, rule c
 By default NRules instantiates rule classes using `System.Activator`.
 It may be desirable to have control over the instantiation process, so that, for example, rules can be instantiated via an IoC container and injected with dependencies. 
 
-Whenever `RuleRepository` needs to instantiate a rule, it calls into a rule activator, represented by `IRuleActivator` interface and exposed via `RuleRepository.RuleActivator` property.
+Whenever `RuleRepository` needs to instantiate a rule, it calls into a rule activator, represented by the `IRuleActivator` interface and exposed via the `RuleRepository.RuleActivator` property.
 To provide a custom rule activator, implement `IRuleActivator` interface and set it on the repository.
 
 For example, rules can be registered with and resolved via an Autofac IoC container.
